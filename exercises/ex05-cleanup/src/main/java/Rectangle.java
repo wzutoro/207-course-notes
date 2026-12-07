@@ -11,9 +11,9 @@ public class Rectangle {
 
   /**
    * Initialization.
-   * 
-   * @param width width
-   * @param height height
+   *
+   * @param w width
+   * @param h height
    */
   public Rectangle(double w, double h) {
     this.width = w;
@@ -30,7 +30,7 @@ public class Rectangle {
 
   /**
    * scales the rectangle.
-   * 
+   *
    * @param factor scaling factor
    */
   public void scale(double factor) {
@@ -39,7 +39,7 @@ public class Rectangle {
   }
 
   /**
-   * Comparison
+   * Comparison.
    */
   public boolean isLargerThan(Rectangle other) {
     if (area() > other.area()) {

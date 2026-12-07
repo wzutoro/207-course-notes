@@ -27,19 +27,81 @@ abstract class Item {
   + getCatalogueNumber() : String
 }
 
+interface Borrowable {
+  + getLoan() : int
+  + isLoaned() : boolean
+  + placeHold(member : Member) : Hold
+  + unloan() : void
+  + borrow(member : Member) : void
+}
+
+abstract class BorrowableItem {
+  + getLoan() : int
+  + isLoaned() : boolean
+  - loaner : Member
+  + placeHold(member : Member) : Hold
+  + unloan() : void
+  + borrow(member : Member) : void
+  - holds : List<Hold>
+}
+
 ' TODO: add boxes for Book and DVD. What differs between them — a whole class,
 '       or just the value of a loan-period field?
+
+class Book {
+  + getLoan() : int
+}
+
+class DVD {
+  + getLoan() : int
+}
 
 ' TODO: reference-only items cannot be borrowed at all. Decide how to say that
 '       in the diagram: a subclass, or an interface (e.g. "Borrowable") that
 '       only some items realize?
 
+class ReferenceOnly {
+
+}
+
 ' TODO: add Member and Librarian. What do they have in common? Add the common
 '       supertype if you think one is warranted.
+
+abstract class Person {
+  - name : String
+  + getName() : String
+}
+
+class Member {
+  - memberNumber : String
+  - fee : double
+  + getMemberNumber() : String
+  + getFee() : double
+  + waive() : void
+}
+
+class Librarian {
+  + waive(member : Member) : void
+}
 
 ' TODO: add whatever represents a hold, and connect it to the classes that need
 '       to know about it.
 
+class hold {
+    - member : Member
+    - item : BorrowableItem
+    + getMember() : Member
+    + getItem() : BorrowableItem
+}
+
 ' TODO: add the arrows between all of your types.
 
+Item <|-- BorrowableItem
+Item <|-- ReferenceItem
+BorrowableItem <|-- Book
+BorrowableItem <|-- DVD
+Person <|-- Member
+Person <|-- Librarian
+
+Borrowable <|.. BorrowableItem
 @enduml

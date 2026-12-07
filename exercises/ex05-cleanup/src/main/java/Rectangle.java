@@ -9,38 +9,40 @@ public class Rectangle {
   private double width;
   private double height;
 
+  /**
+   * Initialization.
+   * 
+   * @param width width
+   * @param height height
+   */
   public Rectangle(double w, double h) {
-    /**
-     * Initialization
-     */
     this.width = w;
     this.height = h;
   }
 
+  
+  /**
+   * Area of the rectangle.
+   */
   public double area() {
-    /**
-     * Area of the rectangle
-     */
     return width * height;
   }
 
   /**
-   * scales the rectangle
-   * @param factor
+   * scales the rectangle.
+   * 
+   * @param factor scaling factor
    */
   public void scale(double factor) {
-    /**
-     * Scale the rectangle
-     */
     width = width * factor;
     height = height * factor;
   }
 
-  public boolean isLargerThan(Rectangle other){
-    /**
-     * Comparison
-     */
-    if(area() > other.area()) {
+  /**
+   * Comparison
+   */
+  public boolean isLargerThan(Rectangle other) {
+    if (area() > other.area()) {
       return true;
     } else {
       return false;
